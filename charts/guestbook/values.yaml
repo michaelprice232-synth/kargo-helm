@@ -1,5 +1,5 @@
 image:
-  repository: ghcr.io/akuity/guestbook
+  repository: ghcr.io/michaelprice232-synth/guestbook
   pullPolicy: IfNotPresent
   tag: latest
 

@@ -30,14 +30,17 @@ nodes:
   - containerPort: 31082 # External webhooks server
     hostPort: 31082
     listenAddress: "127.0.0.1"
-  - containerPort: 32080 # test application instance
+  - containerPort: 32080 # dev application instance
     hostPort: 32080
     listenAddress: "127.0.0.1"
-  - containerPort: 32081 # UAT application instance
+  - containerPort: 32081 # staging application instance
     hostPort: 32081
     listenAddress: "127.0.0.1"
-  - containerPort: 32082 # prod application instance
+  - containerPort: 32082 # prod-eu application instance
     hostPort: 32082
+    listenAddress: "127.0.0.1"
+  - containerPort: 32083 # prod-us application instance
+    hostPort: 32083
     listenAddress: "127.0.0.1"
 EOF
 
@@ -87,4 +90,5 @@ helm install kargo \
   --set externalWebhooksServer.service.type=NodePort \
   --set externalWebhooksServer.service.nodePort=31082 \
   --set externalWebhooksServer.tls.enabled=false \
+  --set-json 'api.argocd.urls={"":"http://localhost:31080"}' \
   --wait

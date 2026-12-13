@@ -4,4 +4,4 @@ image:
 replicaCount: 2
 
 service:
-  nodePortx`: 32083
+  nodePort: 32083

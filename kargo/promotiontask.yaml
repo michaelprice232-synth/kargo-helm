@@ -19,6 +19,7 @@ spec:
       checkout:
       - branch: ${{ vars.branch }}
         path: ./out
+
   - if: ${{ ctx.targetFreight.origin.name == "guestbook" }}
     uses: yaml-update
     as: update-image
@@ -27,6 +28,7 @@ spec:
       updates:
       - key: image.tag
         value: ${{ imageFrom( vars.image ).Tag }}
+
   - if: ${{ ctx.targetFreight.origin.name == "features" }}
     uses: git-clone
     config:
@@ -34,11 +36,13 @@ spec:
       checkout:
       - commit: ${{ commitFrom( vars.repoURL ).ID }}
         path: ./features
+
   - if: ${{ ctx.targetFreight.origin.name == "features" }}
     uses: copy
     config:
       inPath: ./features/base/feature-flags.yaml
       outPath: ./out/env/${{ ctx.stage }}/feature-flags.yaml
+
   - uses: git-commit
     as: commit
     config:
@@ -48,9 +52,11 @@ spec:
         'updated '+ctx.stage+' guestbook to '+imageFrom( vars.image ).Tag :
         'updates '+ctx.stage+' features.yaml from '+commitFrom( vars.repoURL ).ID
         }}"
+
   - uses: git-push
     config:
       path: ./out
+
   - uses: argocd-update
     config:
       apps:

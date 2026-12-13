@@ -2,3 +2,6 @@ image:
   tag: v0.0.88
 
 replicaCount: 2
+
+service:
+  port: 32083

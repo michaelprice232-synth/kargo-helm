@@ -11,8 +11,8 @@ featureFlags: {}
   # FEATURE_FOO: enabled
 
 service:
-  type: ClusterIP
-  port: 80
+  type: NodePort
+  port: 30000
 
 ingress:
   enabled: false

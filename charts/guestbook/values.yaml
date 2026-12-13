@@ -13,6 +13,7 @@ featureFlags: {}
 service:
   type: NodePort
   port: 30000
+  nodePort: 30001
 
 ingress:
   enabled: false
